@@ -1,0 +1,2 @@
+<!-- This file documents the shared dashboard shell. Each dashboard page inlines the shell directly. -->
+<!-- Pages: home.html, my-orders.html, add-funds.html, services.html, profile.html -->

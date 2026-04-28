@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PulseBoost — #1 SMM Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#07080c; --bg2:#0e0f15; --bg3:#14151d; --bg4:#1b1d28;
+  --border:rgba(255,255,255,0.06); --border2:rgba(255,255,255,0.11);
+  --text:#eceef8; --text2:#9499b8; --text3:#555a7a;
+  --accent:#4f8fff; --accent2:#7aaeff; --accent-g:rgba(79,143,255,0.18);
+  --gold:#f5c842; --green:#34d399;
+  --head:'Syne',sans-serif; --body:'DM Sans',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 60px;height:68px;
+  background:rgba(7,8,12,0.85);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{display:flex;align-items:center;gap:10px;font-family:var(--head);font-size:19px;font-weight:700}
+.logo-dot{width:32px;height:32px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:white;box-shadow:0 0 20px rgba(79,143,255,0.4)}
+.nav-logo em{color:var(--accent2);font-style:normal}
+.nav-links{display:flex;align-items:center;gap:32px;font-size:14px;color:var(--text2)}
+.nav-links a:hover{color:var(--text);transition:color 0.2s}
+.nav-cta{display:flex;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 22px;border-radius:9px;font-family:var(--body);font-size:14px;font-weight:500;cursor:pointer;border:none;transition:all 0.18s ease}
+.btn-ghost{background:var(--bg3);color:var(--text);border:1px solid var(--border2)}
+.btn-ghost:hover{background:var(--bg4);border-color:var(--border2)}
+.btn-primary{background:var(--accent);color:white;box-shadow:0 4px 18px rgba(79,143,255,0.3)}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-1px)}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:100px 40px 60px;
+  position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 50% at 50% -10%, rgba(79,143,255,0.12) 0%, transparent 60%),
+             radial-gradient(ellipse 60% 40% at 80% 80%, rgba(245,200,66,0.06) 0%, transparent 50%);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 70% 70% at 50% 30%,black 30%,transparent 80%);
+}
+.hero-content{position:relative;z-index:1;max-width:760px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(79,143,255,0.1);border:1px solid rgba(79,143,255,0.25);
+  padding:6px 16px;border-radius:20px;
+  font-size:12.5px;font-weight:600;color:var(--accent2);
+  margin-bottom:28px;letter-spacing:0.04em;
+  animation:fadeUp 0.6s ease both;
+}
+.hero-badge::before{content:'●';font-size:8px;color:var(--accent)}
+h1{
+  font-family:var(--head);font-size:clamp(42px,7vw,76px);font-weight:800;
+  line-height:1.03;letter-spacing:-1.5px;
+  margin-bottom:22px;
+  animation:fadeUp 0.6s 0.1s ease both;
+}
+h1 em{font-style:normal;color:var(--accent2)}
+h1 .gold{color:var(--gold)}
+.hero-sub{
+  font-size:17px;color:var(--text2);line-height:1.65;
+  max-width:520px;margin:0 auto 36px;
+  animation:fadeUp 0.6s 0.2s ease both;
+}
+.hero-actions{
+  display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
+  animation:fadeUp 0.6s 0.3s ease both;
+}
+.btn-hero{padding:14px 32px;font-size:15px;border-radius:10px}
+.hero-trust{
+  display:flex;align-items:center;justify-content:center;gap:28px;
+  margin-top:60px;font-size:13px;color:var(--text3);
+  animation:fadeUp 0.6s 0.4s ease both;
+}
+.trust-item{display:flex;align-items:center;gap:8px}
+.trust-item strong{color:var(--text2);font-weight:600}
+
+/* STATS STRIP */
+.stats-strip{
+  background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:28px 60px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+}
+.stat-item{
+  text-align:center;padding:0 20px;
+  border-right:1px solid var(--border);
+}
+.stat-item:last-child{border-right:none}
+.stat-num{font-family:var(--head);font-size:32px;font-weight:800;color:var(--accent2);letter-spacing:-0.5px}
+.stat-text{font-size:12.5px;color:var(--text2);margin-top:4px}
+
+/* FEATURES */
+.section{padding:90px 60px;max-width:1200px;margin:0 auto}
+.section-label{font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.section-title{font-family:var(--head);font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-0.8px;line-height:1.1;margin-bottom:16px}
+.section-sub{font-size:16px;color:var(--text2);max-width:480px;line-height:1.6}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:50px}
+.feat-card{
+  background:var(--bg2);border:1px solid var(--border);border-radius:18px;padding:28px;
+  transition:all 0.22s ease;position:relative;overflow:hidden;
+}
+.feat-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(79,143,255,0.3),transparent);
+  opacity:0;transition:opacity 0.2s;
+}
+.feat-card:hover{border-color:var(--border2);transform:translateY(-3px)}
+.feat-card:hover::before{opacity:1}
+.feat-icon{font-size:28px;margin-bottom:14px;display:block}
+.feat-title{font-family:var(--head);font-size:16px;font-weight:700;margin-bottom:8px}
+.feat-desc{font-size:13.5px;color:var(--text2);line-height:1.6}
+
+/* PLATFORMS */
+.platforms-section{padding:0 60px 90px;max-width:1200px;margin:0 auto}
+.platforms-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:40px}
+.plat-card{
+  background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:22px 14px;
+  text-align:center;cursor:pointer;transition:all 0.2s;
+}
+.plat-card:hover{border-color:var(--border2);background:var(--bg3);transform:translateY(-2px)}
+.plat-icon{font-size:28px;margin-bottom:8px;display:block}
+.plat-name{font-size:12.5px;font-weight:500;color:var(--text2)}
+.plat-count{font-size:11px;color:var(--text3);margin-top:3px}
+
+/* PRICING */
+.pricing-section{padding:0 60px 90px;max-width:1200px;margin:0 auto}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:50px}
+.price-card{background:var(--bg2);border:1px solid var(--border);border-radius:18px;padding:30px;transition:all 0.22s}
+.price-card.featured{border-color:var(--accent);background:rgba(79,143,255,0.05);position:relative}
+.price-card.featured::before{content:'Most Popular';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:white;font-size:11px;font-weight:700;padding:4px 14px;border-radius:20px;letter-spacing:0.05em;white-space:nowrap}
+.price-name{font-family:var(--head);font-size:15px;font-weight:700;margin-bottom:4px}
+.price-desc{font-size:12.5px;color:var(--text2);margin-bottom:20px}
+.price-amount{font-family:var(--head);font-size:36px;font-weight:800;letter-spacing:-0.5px;margin-bottom:20px}
+.price-amount sup{font-size:18px;vertical-align:top;margin-top:6px}
+.price-amount span{font-size:14px;color:var(--text2);font-weight:400}
+.price-features{list-style:none;margin-bottom:24px}
+.price-features li{font-size:13.5px;padding:7px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;color:var(--text2)}
+.price-features li::before{content:'✓';color:var(--green);font-weight:700;font-size:12px}
+
+/* CTA */
+.cta-section{
+  padding:0 60px 100px;
+  text-align:center;
+}
+.cta-inner{
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:24px;padding:70px 40px;
+  position:relative;overflow:hidden;
+}
+.cta-inner::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 60% at 50% 0%, rgba(79,143,255,0.08),transparent 70%);
+}
+.cta-inner > *{position:relative;z-index:1}
+
+/* FOOTER */
+footer{
+  background:var(--bg2);border-top:1px solid var(--border);
+  padding:40px 60px;
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:13px;color:var(--text3);
+}
+.footer-links{display:flex;gap:24px}
+.footer-links a:hover{color:var(--text2)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+/* Responsive tweaks */
+@media(max-width:768px){
+  nav{padding:0 20px} .hero{padding:100px 20px 60px}
+  .stats-strip{padding:20px;grid-template-columns:repeat(2,1fr)}
+  .features-grid{grid-template-columns:1fr} .platforms-grid{grid-template-columns:repeat(3,1fr)}
+  .pricing-grid{grid-template-columns:1fr} .section{padding:60px 20px}
+  footer{flex-direction:column;gap:16px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="logo-dot">P</div>
+    Pulse<em>Boost</em>
+  </div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#platforms">Platforms</a>
+    <a href="#pricing">Pricing</a>
+    <a href="services.html">Services</a>
+  </div>
+  <div class="nav-cta">
+    <a href="login.html" class="btn btn-ghost">Sign In</a>
+    <a href="register.html" class="btn btn-primary">Get Started →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🚀 Trusted by 50,000+ marketers worldwide</div>
+    <h1>Grow Your<br><em>Social Media</em><br>Like Never Before</h1>
+    <p class="hero-sub">The most affordable, fastest, and reliable SMM panel. Real followers, likes, views and more — delivered instantly.</p>
+    <div class="hero-actions">
+      <a href="register.html" class="btn btn-primary btn-hero">Start for Free →</a>
+      <a href="services.html" class="btn btn-ghost btn-hero">Browse Services</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item">✅ <strong>Instant Delivery</strong></div>
+      <div class="trust-item">🔒 <strong>Secure Payments</strong></div>
+      <div class="trust-item">💬 <strong>24/7 Support</strong></div>
+      <div class="trust-item">♻️ <strong>Refill Guarantee</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-item">
+    <div class="stat-num">50K+</div>
+    <div class="stat-text">Active Users</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">2.4M+</div>
+    <div class="stat-text">Orders Delivered</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">300+</div>
+    <div class="stat-text">Services Available</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">99.9%</div>
+    <div class="stat-text">Uptime Guarantee</div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="section-label">Why PulseBoost</div>
+  <div class="section-title">Everything you need to<br>dominate social media</div>
+  <p class="section-sub">Built for individuals, agencies, and resellers who demand quality and speed.</p>
+  <div class="features-grid">
+    <div class="feat-card">
+      <span class="feat-icon">⚡</span>
+      <div class="feat-title">Lightning Fast Delivery</div>
+      <p class="feat-desc">Most orders start within seconds of placement. Our automated system processes thousands of orders per minute.</p>
+    </div>
+    <div class="feat-card">
+      <span class="feat-icon">🛡️</span>
+      <div class="feat-title">High Quality & Safe</div>
+      <p class="feat-desc">All services use safe, high-quality sources that won't risk your accounts. We comply with platform guidelines.</p>
+    </div>
+    <div class="feat-card">
+      <span class="feat-icon">💰</span>
+      <div class="feat-title">Lowest Market Prices</div>
+      <p class="feat-desc">Our bulk purchasing power passes savings directly to you. No hidden fees, no surprises — just great value.</p>
+    </div>
+    <div class="feat-card">
+      <span class="feat-icon">🔁</span>
+      <div class="feat-title">Refill Guarantee</div>
+      <p class="feat-desc">Drop in your order? We'll refill it automatically. Our 30-day guarantee means you never lose what you paid for.</p>
+    </div>
+    <div class="feat-card">
+      <span class="feat-icon">🤖</span>
+      <div class="feat-title">Powerful API</div>
+      <p class="feat-desc">Resell our services with our standard SMM panel API. Integrate with any platform in minutes with full documentation.</p>
+    </div>
+    <div class="feat-card">
+      <span class="feat-icon">📊</span>
+      <div class="feat-title">Real-Time Tracking</div>
+      <p class="feat-desc">Monitor your orders live. See start count, current progress, and completion status in your dashboard.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORMS -->
+<section class="platforms-section" id="platforms">
+  <div class="section-label">Supported Platforms</div>
+  <div class="section-title">All major platforms<br>in one place</div>
+  <div class="platforms-grid">
+    <div class="plat-card">
+      <span class="plat-icon">📸</span>
+      <div class="plat-name">Instagram</div>
+      <div class="plat-count">72 services</div>
+    </div>
+    <div class="plat-card">
+      <span class="plat-icon">🎵</span>
+      <div class="plat-name">TikTok</div>
+      <div class="plat-count">48 services</div>
+    </div>
+    <div class="plat-card">
+      <span class="plat-icon">▶️</span>
+      <div class="plat-name">YouTube</div>
+      <div class="plat-count">36 services</div>
+    </div>
+    <div class="plat-card">
+      <span class="plat-icon">𝕏</span>
+      <div class="plat-name">Twitter / X</div>
+      <div class="plat-count">29 services</div>
+    </div>
+    <div class="plat-card">
+      <span class="plat-icon">👍</span>
+      <div class="plat-name">Facebook</div>
+      <div class="plat-count">44 services</div>
+    </div>
+    <div class="plat-card">
+      <span class="plat-icon">🎧</span>
+      <div class="plat-name">Spotify</div>
+      <div class="plat-count">18 services</div>
+    </div>
+    <div class="plat-card">
+      <span class="plat-icon">🔗</span>
+      <div class="plat-name">LinkedIn</div>
+      <div class="plat-count">15 services</div>
+    </div>
+    <div class="plat-card">
+      <span class="plat-icon">📌</span>
+      <div class="plat-name">Pinterest</div>
+      <div class="plat-count">12 services</div>
+    </div>
+    <div class="plat-card">
+      <span class="plat-icon">📱</span>
+      <div class="plat-name">Snapchat</div>
+      <div class="plat-count">9 services</div>
+    </div>
+    <div class="plat-card">
+      <span class="plat-icon">💬</span>
+      <div class="plat-name">Telegram</div>
+      <div class="plat-count">21 services</div>
+    </div>
+    <div class="plat-card">
+      <span class="plat-icon">🎮</span>
+      <div class="plat-name">Twitch</div>
+      <div class="plat-count">14 services</div>
+    </div>
+    <div class="plat-card">
+      <span class="plat-icon">🌐</span>
+      <div class="plat-name">+More</div>
+      <div class="plat-count">300+ total</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <div class="section-label">Simple Pricing</div>
+  <div class="section-title">Pay only for what<br>you order</div>
+  <p class="section-sub">No subscriptions. Top up your balance and spend it on any service.</p>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-name">Starter</div>
+      <div class="price-desc">Perfect for individuals & creators</div>
+      <div class="price-amount"><sup>$</sup>0.80 <span>/1K followers</span></div>
+      <ul class="price-features">
+        <li>Instagram, TikTok, YouTube</li>
+        <li>Standard delivery speed</li>
+        <li>Email support</li>
+        <li>Basic API access</li>
+        <li>30-day refill</li>
+      </ul>
+      <a href="register.html" class="btn btn-ghost" style="width:100%;justify-content:center">Get Started</a>
+    </div>
+    <div class="price-card featured">
+      <div class="price-name">Professional</div>
+      <div class="price-desc">Best for agencies & resellers</div>
+      <div class="price-amount"><sup>$</sup>0.50 <span>/1K followers</span></div>
+      <ul class="price-features">
+        <li>All platforms supported</li>
+        <li>Priority fast delivery</li>
+        <li>24/7 live chat support</li>
+        <li>Full API access</li>
+        <li>60-day refill guarantee</li>
+      </ul>
+      <a href="register.html" class="btn btn-primary" style="width:100%;justify-content:center">Start Free →</a>
+    </div>
+    <div class="price-card">
+      <div class="price-name">Enterprise</div>
+      <div class="price-desc">Custom solutions for large scale</div>
+      <div class="price-amount"><sup>$</sup>0.30 <span>/1K followers</span></div>
+      <ul class="price-features">
+        <li>All platforms + custom sources</li>
+        <li>Dedicated account manager</li>
+        <li>Priority support 24/7</li>
+        <li>White-label API</li>
+        <li>90-day refill guarantee</li>
+      </ul>
+      <a href="register.html" class="btn btn-ghost" style="width:100%;justify-content:center">Contact Sales</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div style="max-width:1080px;margin:0 auto">
+    <div class="cta-inner">
+      <div style="font-family:'Syne',sans-serif;font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-0.8px;margin-bottom:14px">
+        Ready to boost your growth?
+      </div>
+      <p style="font-size:16px;color:#9499b8;margin-bottom:30px;max-width:420px;margin-left:auto;margin-right:auto;line-height:1.6">
+        Join 50,000+ marketers already using PulseBoost. Start for free — no credit card required.
+      </p>
+      <a href="register.html" class="btn btn-primary" style="padding:14px 38px;font-size:15px;border-radius:10px">Create Free Account →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700">Pulse<span style="color:#7aaeff">Boost</span></div>
+  <div class="footer-links">
+    <a href="#">Terms</a>
+    <a href="#">Privacy</a>
+    <a href="#">API Docs</a>
+    <a href="#">Support</a>
+  </div>
+  <div>© 2026 PulseBoost. All rights reserved.</div>
+</footer>
+
+</body>
+</html>

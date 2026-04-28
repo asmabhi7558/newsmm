@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — PulseBoost</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07080c;--bg2:#0e0f15;--bg3:#14151d;--bg4:#1b1d28;--bg5:#21243a;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.11);--border3:rgba(255,255,255,0.18);
+  --text:#eceef8;--text2:#9499b8;--text3:#555a7a;
+  --accent:#4f8fff;--accent2:#7aaeff;--accent-g:rgba(79,143,255,0.18);
+  --green:#34d399;--green-g:rgba(52,211,153,0.12);
+  --red:#f87171;--red-g:rgba(248,113,113,0.12);
+  --yellow:#fbbf24;--yellow-g:rgba(251,191,36,0.12);
+  --gold:#f5c842;
+  --head:'Syne',sans-serif;--body:'DM Sans',sans-serif;
+  --sidebar:248px;--r:10px;--r2:16px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);background:var(--bg);color:var(--text);min-height:100vh;display:flex;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+
+/* ─── SIDEBAR ─── */
+.sidebar{
+  width:var(--sidebar);background:var(--bg2);border-right:1px solid var(--border);
+  position:fixed;top:0;left:0;bottom:0;
+  display:flex;flex-direction:column;z-index:200;
+}
+.sb-logo{
+  padding:20px 18px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--head);font-size:18px;font-weight:700;
+}
+.lm{width:33px;height:33px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;box-shadow:0 0 18px rgba(79,143,255,0.38);flex-shrink:0}
+.sb-logo em{color:var(--accent2);font-style:normal}
+.sb-nav{flex:1;padding:14px 10px;overflow-y:auto}
+.nl{font-size:9.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);padding:10px 10px 5px;margin-top:4px}
+.ni{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 10px;border-radius:var(--r);
+  font-size:13.5px;color:var(--text2);
+  cursor:pointer;transition:all 0.18s;position:relative;
+  border:none;background:none;width:100%;text-align:left;margin-bottom:2px;
+  font-family:var(--body);
+}
+.ni:hover{background:var(--bg3);color:var(--text)}
+.ni.active{background:rgba(79,143,255,0.12);color:var(--accent2);font-weight:500}
+.ni.active::before{content:'';position:absolute;left:0;top:22%;bottom:22%;width:3px;background:var(--accent);border-radius:0 3px 3px 0}
+.ni-ico{font-size:15px;width:20px;text-align:center;flex-shrink:0}
+.nb{margin-left:auto;background:var(--accent);color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:20px}
+.sb-foot{padding:14px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.uav{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#c084fc);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0}
+.uname{font-size:13px;font-weight:500}
+.ubal{font-size:11.5px;color:var(--green);font-weight:600}
+
+/* ─── MAIN ─── */
+.main{margin-left:var(--sidebar);flex:1;display:flex;flex-direction:column;min-height:100vh}
+.topbar{
+  position:sticky;top:0;z-index:100;
+  background:rgba(14,15,21,0.88);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);height:58px;
+  display:flex;align-items:center;padding:0 28px;justify-content:space-between;
+}
+.tb-left{font-family:var(--head);font-size:16px;font-weight:600}
+.tb-right{display:flex;align-items:center;gap:12px}
+.bal-chip{background:var(--bg3);border:1px solid var(--border);padding:6px 14px;border-radius:20px;font-size:13px;display:flex;align-items:center;gap:7px}
+.bal-chip strong{color:var(--green);font-family:var(--head);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 18px;border-radius:var(--r);font-family:var(--body);font-size:13.5px;font-weight:500;cursor:pointer;border:none;transition:all 0.18s}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 4px 16px rgba(79,143,255,0.3)}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-1px)}
+.btn-ghost{background:var(--bg3);color:var(--text);border:1px solid var(--border2)}
+.btn-ghost:hover{background:var(--bg4)}
+.btn-sm{padding:6px 14px;font-size:12.5px}
+
+/* ─── CONTENT ─── */
+.content{padding:28px;flex:1}
+.pg-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:22px}
+.pg-title{font-family:var(--head);font-size:22px;font-weight:700;letter-spacing:-0.3px;margin-bottom:3px}
+.pg-sub{font-size:13.5px;color:var(--text2)}
+
+/* ─── STATS ─── */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.stat{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:20px;position:relative;overflow:hidden;transition:border-color 0.2s}
+.stat:hover{border-color:var(--border2)}
+.stat::after{content:'';position:absolute;top:-18px;right:-18px;width:64px;height:64px;border-radius:50%;opacity:0.1}
+.s-acc::after{background:var(--accent)}.s-grn::after{background:var(--green)}.s-yel::after{background:var(--yellow)}.s-gld::after{background:var(--gold)}
+.stat-ico{font-size:19px;margin-bottom:11px;display:block}
+.stat-val{font-family:var(--head);font-size:26px;font-weight:700;line-height:1;margin-bottom:4px}
+.stat-lbl{font-size:12px;color:var(--text2);margin-bottom:8px}
+.stat-chg{font-size:11px;padding:2px 8px;border-radius:20px;display:inline-flex;align-items:center;gap:3px;font-weight:600}
+.up{background:var(--green-g);color:var(--green)}.dn{background:var(--red-g);color:var(--red)}
+
+/* ─── GRID ─── */
+.two-col{display:grid;grid-template-columns:1fr 360px;gap:22px;align-items:start}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:22px 24px}
+.card-title{font-size:10.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-bottom:16px}
+
+/* ─── ORDER FORM ─── */
+.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+label{font-size:12.5px;font-weight:500;color:var(--text2)}
+select,input[type=text],input[type=number]{
+  background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);
+  padding:11px 14px;color:var(--text);font-family:var(--body);font-size:14px;
+  outline:none;width:100%;transition:border-color 0.18s,box-shadow 0.18s;
+}
+select:focus,input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-g)}
+input::placeholder{color:var(--text3)}
+select option{background:var(--bg3)}
+.svc-info{background:var(--bg4);border:1px solid var(--border);border-radius:var(--r);padding:10px 14px;font-size:12.5px;color:var(--text2);margin-top:-8px;margin-bottom:14px;display:none;line-height:1.6}
+.svc-info.show{display:block}
+.inp-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.cost-box{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:11px 14px;font-family:var(--head);font-size:16px;font-weight:700;color:var(--green)}
+
+/* ─── SUMMARY ─── */
+.summary{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);padding:20px}
+.sum-title{font-family:var(--head);font-size:14px;font-weight:600;margin-bottom:16px}
+.sum-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:10px;color:var(--text2)}
+.sum-row span:last-child{color:var(--text);font-weight:500}
+.sum-div{border:none;border-top:1px solid var(--border);margin:12px 0}
+.sum-total{display:flex;justify-content:space-between;font-family:var(--head);font-size:15px;font-weight:700}
+.sum-total span:last-child{color:var(--green)}
+
+/* ─── CHART ─── */
+.chart-bars{height:160px;display:flex;align-items:flex-end;gap:5px;padding-top:12px}
+.bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.bar{width:100%;border-radius:4px 4px 0 0;background:var(--accent);opacity:0.65;min-height:4px;transition:opacity 0.2s}
+.bar:hover{opacity:1}
+.bar-lbl{font-size:9.5px;color:var(--text3)}
+
+/* ─── PLATFORMS ─── */
+.plat-row{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.plat-item{display:flex;align-items:center;gap:12px}
+.plat-name{font-size:13px;min-width:80px}
+.prog-bar{flex:1;height:4px;background:var(--bg4);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;border-radius:2px}
+.plat-count{font-size:12px;color:var(--text2);min-width:60px;text-align:right}
+
+/* ─── RECENT ORDERS ─── */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+thead th{text-align:left;padding:9px 14px;font-size:10px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--text3);border-bottom:1px solid var(--border);white-space:nowrap}
+tbody td{padding:13px 14px;border-bottom:1px solid var(--border);vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(255,255,255,0.012)}
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;white-space:nowrap}
+.b-green{background:var(--green-g);color:var(--green)}
+.b-yellow{background:var(--yellow-g);color:var(--yellow)}
+.b-blue{background:rgba(79,143,255,0.12);color:var(--accent2)}
+.b-red{background:var(--red-g);color:var(--red)}
+
+/* ─── TOAST ─── */
+#toasts{position:fixed;bottom:22px;right:22px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);padding:12px 18px;min-width:250px;font-size:13.5px;box-shadow:0 8px 30px rgba(0,0,0,0.5);animation:tin 0.3s ease}
+.toast.ok{border-left:3px solid var(--green)}.toast.err{border-left:3px solid var(--red)}.toast.inf{border-left:3px solid var(--accent)}
+@keyframes tin{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+
+hr.div{border:none;border-top:1px solid var(--border);margin:18px 0}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sb-logo">
+    <div class="lm">P</div>
+    Pulse<em>Boost</em>
+  </div>
+  <nav class="sb-nav">
+    <div class="nl">Main</div>
+    <button class="ni active" onclick="location.href='home.html'"><span class="ni-ico">⊞</span>Dashboard</button>
+    <button class="ni" onclick="location.href='home.html'"><span class="ni-ico">＋</span>New Order</button>
+    <button class="ni" onclick="location.href='my-orders.html'"><span class="ni-ico">◈</span>My Orders<span class="nb" id="ord-badge">3</span></button>
+    <button class="ni" onclick="location.href='services.html'"><span class="ni-ico">◎</span>Services</button>
+    <div class="nl">Finance</div>
+    <button class="ni" onclick="location.href='add-funds.html'"><span class="ni-ico">💳</span>Add Funds</button>
+    <div class="nl">Account</div>
+    <button class="ni" onclick="location.href='profile.html'"><span class="ni-ico">👤</span>Profile</button>
+    <button class="ni" onclick="showToast('Logging out…','inf');setTimeout(()=>location.href='login.html',1000)"><span class="ni-ico">→</span>Logout</button>
+  </nav>
+  <div class="sb-foot">
+    <div class="uav">JD</div>
+    <div>
+      <div class="uname">John Doe</div>
+      <div class="ubal" id="sb-bal">$47.50</div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <header class="topbar">
+    <div class="tb-left">Dashboard</div>
+    <div class="tb-right">
+      <div class="bal-chip">💰 Balance: <strong id="tb-bal">$47.50</strong></div>
+      <a href="add-funds.html" class="btn btn-primary btn-sm">+ Add Funds</a>
+    </div>
+  </header>
+
+  <div class="content">
+    <div class="pg-head">
+      <div>
+        <div class="pg-title">Welcome back, John 👋</div>
+        <div class="pg-sub">Place a new order or track your existing ones below.</div>
+      </div>
+    </div>
+
+    <!-- STATS ROW -->
+    <div class="stats">
+      <div class="stat s-acc">
+        <span class="stat-ico">📦</span>
+        <div class="stat-val" id="total-orders-stat">142</div>
+        <div class="stat-lbl">Total Orders</div>
+        <span class="stat-chg up">↑ 12% this month</span>
+      </div>
+      <div class="stat s-grn">
+        <span class="stat-ico">✅</span>
+        <div class="stat-val">128</div>
+        <div class="stat-lbl">Completed</div>
+        <span class="stat-chg up">↑ 8%</span>
+      </div>
+      <div class="stat s-yel">
+        <span class="stat-ico">⏳</span>
+        <div class="stat-val">11</div>
+        <div class="stat-lbl">In Progress</div>
+        <span class="stat-chg dn">↓ 2 today</span>
+      </div>
+      <div class="stat s-gld">
+        <span class="stat-ico">💳</span>
+        <div class="stat-val" id="bal-stat">$47.50</div>
+        <div class="stat-lbl">Current Balance</div>
+        <span class="stat-chg up">+ $20 added</span>
+      </div>
+    </div>
+
+    <!-- TOTAL PANEL ORDERS TICKER -->
+    <div style="background:rgba(79,143,255,0.07);border:1px solid rgba(79,143,255,0.18);border-radius:var(--r2);padding:14px 22px;margin-bottom:24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:18px">🌐</span>
+        <span style="font-size:13px;color:var(--text2)">Total panel orders</span>
+        <span style="font-family:var(--head);font-size:20px;font-weight:800;color:var(--accent2)" id="panel-total">2,413,847</span>
+      </div>
+      <div style="width:1px;height:24px;background:var(--border2)"></div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:13px;color:var(--text2)">Active users now</span>
+        <span style="font-family:var(--head);font-size:18px;font-weight:700;color:var(--green)">1,248</span>
+        <span style="width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;animation:pulse 1.5s infinite"></span>
+      </div>
+      <div style="width:1px;height:24px;background:var(--border2)"></div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:13px;color:var(--text2)">Services available</span>
+        <span style="font-family:var(--head);font-size:18px;font-weight:700;color:var(--gold)">312</span>
+      </div>
+    </div>
+
+    <!-- NEW ORDER + SUMMARY -->
+    <div style="margin-bottom:6px;font-family:var(--head);font-size:14px;font-weight:600">Place New Order</div>
+    <div class="two-col" style="margin-bottom:24px">
+      <div class="card">
+        <div class="card-title">Order Details</div>
+
+        <div class="form-group">
+          <label>Platform / Category</label>
+          <select id="cat" onchange="filterSvcs()">
+            <option value="">— Select platform —</option>
+            <option value="instagram">📸 Instagram</option>
+            <option value="tiktok">🎵 TikTok</option>
+            <option value="youtube">▶️ YouTube</option>
+            <option value="twitter">𝕏 Twitter / X</option>
+            <option value="facebook">👍 Facebook</option>
+            <option value="spotify">🎧 Spotify</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Service</label>
+          <select id="svc" onchange="updateSum()">
+            <option value="">— Select a service —</option>
+          </select>
+        </div>
+        <div class="svc-info" id="svc-info"></div>
+
+        <div class="form-group">
+          <label>Link / URL</label>
+          <input type="text" id="link" placeholder="https://www.instagram.com/p/...">
+        </div>
+
+        <div class="inp-row">
+          <div class="form-group" style="margin-bottom:0">
+            <label>Quantity</label>
+            <input type="number" id="qty" placeholder="1000" min="100" step="100" oninput="updateSum()">
+          </div>
+          <div class="form-group" style="margin-bottom:0">
+            <label>Estimated Cost</label>
+            <div class="cost-box" id="cost-disp">$0.00</div>
+          </div>
+        </div>
+
+        <hr class="div">
+        <button class="btn btn-primary" style="width:100%;padding:13px;font-size:14.5px;justify-content:center" onclick="placeOrder()">
+          Place Order →
+        </button>
+      </div>
+
+      <!-- SUMMARY -->
+      <div>
+        <div class="summary" style="margin-bottom:16px">
+          <div class="sum-title">Order Summary</div>
+          <div class="sum-row"><span>Service</span><span id="s-svc">—</span></div>
+          <div class="sum-row"><span>Platform</span><span id="s-plat">—</span></div>
+          <div class="sum-row"><span>Quantity</span><span id="s-qty">0</span></div>
+          <div class="sum-row"><span>Rate / 1K</span><span id="s-rate">—</span></div>
+          <div class="sum-row"><span>Delivery</span><span id="s-time">—</span></div>
+          <div class="sum-row"><span>Quality</span><span id="s-qual">—</span></div>
+          <hr class="sum-div">
+          <div class="sum-total"><span>Total</span><span id="s-total">$0.00</span></div>
+          <hr class="sum-div" style="margin-top:12px">
+          <div style="font-size:12px;color:var(--text2)">Your balance: <strong style="color:var(--green)" id="s-bal">$47.50</strong></div>
+        </div>
+        <div style="background:rgba(245,200,66,0.07);border:1px solid rgba(245,200,66,0.18);border-radius:var(--r);padding:13px 16px">
+          <div style="font-size:12.5px;font-weight:600;color:var(--gold);margin-bottom:4px">💡 Tip</div>
+          <div style="font-size:12.5px;color:var(--text2);line-height:1.55">Make sure your profile/post is <strong style="color:var(--text)">public</strong> before ordering. Most orders start within minutes.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ANALYTICS + PLATFORM MIX -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px">
+      <div class="card">
+        <div class="card-title">Orders — Last 7 Days</div>
+        <div class="chart-bars" id="chart"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Platform Mix</div>
+        <div class="plat-row">
+          <div class="plat-item"><span style="font-size:16px">📸</span><span class="plat-name">Instagram</span><div class="prog-bar"><div class="prog-fill" style="width:72%;background:#e1306c"></div></div><span class="plat-count">58 orders</span></div>
+          <div class="plat-item"><span style="font-size:16px">🎵</span><span class="plat-name">TikTok</span><div class="prog-bar"><div class="prog-fill" style="width:51%;background:#69c9d0"></div></div><span class="plat-count">41 orders</span></div>
+          <div class="plat-item"><span style="font-size:16px">▶️</span><span class="plat-name">YouTube</span><div class="prog-bar"><div class="prog-fill" style="width:35%;background:#ff4444"></div></div><span class="plat-count">28 orders</span></div>
+          <div class="plat-item"><span style="font-size:16px">𝕏</span><span class="plat-name">Twitter</span><div class="prog-bar"><div class="prog-fill" style="width:19%;background:#1da1f2"></div></div><span class="plat-count">15 orders</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECENT ORDERS -->
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+        <div class="card-title" style="margin-bottom:0">Recent Orders</div>
+        <a href="my-orders.html" class="btn btn-ghost btn-sm">View All</a>
+      </div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>ID</th><th>Service</th><th>Qty</th><th>Progress</th><th>Status</th><th>Cost</th></tr></thead>
+          <tbody id="recent-tb"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<script>
+const SVCS=[
+  {id:1,name:'Instagram Followers — Real Active',plat:'instagram',rate:1.80,min:100,max:50000,type:'Followers',time:'0–12h',qual:'High'},
+  {id:2,name:'Instagram Followers — Premium',plat:'instagram',rate:3.50,min:100,max:20000,type:'Followers',time:'0–6h',qual:'Premium'},
+  {id:3,name:'Instagram Likes — Fast',plat:'instagram',rate:0.50,min:50,max:100000,type:'Likes',time:'0–1h',qual:'High'},
+  {id:4,name:'Instagram Views — Reel/Post',plat:'instagram',rate:0.20,min:500,max:500000,type:'Views',time:'Instant',qual:'Standard'},
+  {id:5,name:'TikTok Followers — Real',plat:'tiktok',rate:2.20,min:100,max:30000,type:'Followers',time:'0–12h',qual:'High'},
+  {id:6,name:'TikTok Likes — Fast',plat:'tiktok',rate:0.30,min:100,max:500000,type:'Likes',time:'Instant',qual:'Standard'},
+  {id:7,name:'TikTok Views',plat:'tiktok',rate:0.08,min:1000,max:1000000,type:'Views',time:'Instant',qual:'Standard'},
+  {id:8,name:'YouTube Views — HQ',plat:'youtube',rate:1.50,min:500,max:100000,type:'Views',time:'6–24h',qual:'High'},
+  {id:9,name:'YouTube Subscribers',plat:'youtube',rate:5.00,min:50,max:10000,type:'Subscribers',time:'1–3d',qual:'Real'},
+  {id:10,name:'Twitter Followers',plat:'twitter',rate:2.00,min:100,max:25000,type:'Followers',time:'0–24h',qual:'High'},
+  {id:11,name:'Twitter Likes',plat:'twitter',rate:0.60,min:100,max:50000,type:'Likes',time:'0–3h',qual:'Standard'},
+  {id:12,name:'Facebook Page Likes',plat:'facebook',rate:2.80,min:100,max:20000,type:'Likes',time:'1–3d',qual:'Real'},
+  {id:13,name:'Spotify Streams',plat:'spotify',rate:0.50,min:1000,max:200000,type:'Streams',time:'12–48h',qual:'Standard'},
+];
+
+let balance=47.50;
+const ORDERS=[
+  {id:1039,svc:'Instagram Followers — Real Active',qty:5000,remain:0,status:'completed',cost:9.00},
+  {id:1040,svc:'TikTok Views',qty:50000,remain:0,status:'completed',cost:4.00},
+  {id:1041,svc:'YouTube Views — HQ',qty:10000,remain:2500,status:'in_progress',cost:15.00},
+  {id:1042,svc:'Instagram Likes — Fast',qty:2000,remain:0,status:'completed',cost:1.00},
+  {id:1043,svc:'Twitter Followers',qty:1000,remain:1000,status:'pending',cost:2.00},
+];
+let orderCounter=1043;
+
+function filterSvcs(){
+  const cat=document.getElementById('cat').value;
+  const sel=document.getElementById('svc');
+  sel.innerHTML='<option value="">— Select a service —</option>';
+  (cat?SVCS.filter(s=>s.plat===cat):SVCS).forEach(s=>{
+    const o=document.createElement('option');o.value=s.id;o.textContent=s.name;sel.appendChild(o);
+  });
+  updateSum();
+}
+
+function updateSum(){
+  const sid=parseInt(document.getElementById('svc').value);
+  const qty=parseInt(document.getElementById('qty').value)||0;
+  const s=SVCS.find(x=>x.id===sid);
+  const info=document.getElementById('svc-info');
+  if(s){
+    info.classList.add('show');
+    info.innerHTML=`<b>Min:</b> ${s.min.toLocaleString()} &nbsp;|&nbsp; <b>Max:</b> ${s.max.toLocaleString()} &nbsp;|&nbsp; <b>Type:</b> ${s.type} &nbsp;|&nbsp; <b>Est. Delivery:</b> ${s.time}`;
+    document.getElementById('s-svc').textContent=s.name.length>26?s.name.slice(0,24)+'…':s.name;
+    document.getElementById('s-plat').textContent=s.plat.charAt(0).toUpperCase()+s.plat.slice(1);
+    document.getElementById('s-rate').textContent='$'+s.rate.toFixed(2);
+    document.getElementById('s-time').textContent=s.time;
+    document.getElementById('s-qual').textContent=s.qual;
+  }else{
+    info.classList.remove('show');
+    ['s-svc','s-plat','s-rate','s-time','s-qual'].forEach(id=>document.getElementById(id).textContent='—');
+  }
+  const cost=s&&qty?(qty/1000)*s.rate:0;
+  document.getElementById('s-qty').textContent=qty.toLocaleString();
+  document.getElementById('s-total').textContent='$'+cost.toFixed(2);
+  document.getElementById('cost-disp').textContent='$'+cost.toFixed(2);
+  document.getElementById('s-bal').textContent='$'+balance.toFixed(2);
+}
+
+function placeOrder(){
+  const sid=parseInt(document.getElementById('svc').value);
+  const qty=parseInt(document.getElementById('qty').value)||0;
+  const link=document.getElementById('link').value.trim();
+  const s=SVCS.find(x=>x.id===sid);
+  if(!s)return showToast('Please select a service','err');
+  if(!link)return showToast('Please enter a link','err');
+  if(qty<s.min||qty>s.max)return showToast(`Qty must be ${s.min.toLocaleString()}–${s.max.toLocaleString()}`,'err');
+  const cost=(qty/1000)*s.rate;
+  if(cost>balance)return showToast('Insufficient balance — add funds first','err');
+  balance-=cost;updateBalUI();
+  ORDERS.push({id:++orderCounter,svc:s.name,qty,remain:qty,status:'pending',cost});
+  document.getElementById('svc').value='';document.getElementById('link').value='';document.getElementById('qty').value='';
+  updateSum();renderRecent();
+  document.getElementById('total-orders-stat').textContent=142+ORDERS.length-5;
+  showToast(`✅ Order #${orderCounter} placed! $${cost.toFixed(2)} deducted`,'ok');
+}
+
+function updateBalUI(){
+  const f='$'+balance.toFixed(2);
+  ['tb-bal','sb-bal','bal-stat','s-bal'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=f});
+}
+
+function renderRecent(){
+  const tb=document.getElementById('recent-tb');
+  const map={completed:'b-green ✓ Completed',in_progress:'b-blue ⟳ In Progress',pending:'b-yellow ⏳ Pending',cancelled:'b-red ✕ Cancelled'};
+  tb.innerHTML=[...ORDERS].reverse().slice(0,5).map(o=>{
+    const pct=Math.round(((o.qty-o.remain)/o.qty)*100);
+    const [cls,...words]=map[o.status].split(' ');
+    return`<tr>
+      <td style="font-family:monospace;font-size:12px;color:var(--text3)">#${o.id}</td>
+      <td style="font-size:13px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${o.svc}</td>
+      <td>${o.qty.toLocaleString()}</td>
+      <td>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="prog-bar" style="width:80px;height:4px"><div class="prog-fill" style="width:${pct}%;background:var(--accent)"></div></div>
+          <span style="font-size:11px;color:var(--text2)">${pct}%</span>
+        </div>
+      </td>
+      <td><span class="badge ${cls}">${words.join(' ')}</span></td>
+      <td style="font-weight:600">$${o.cost.toFixed(2)}</td>
+    </tr>`}).join('');
+}
+
+function renderChart(){
+  const data=[12,8,15,7,20,11,14],days=['M','T','W','T','F','S','S'];
+  const max=Math.max(...data);
+  document.getElementById('chart').innerHTML=data.map((v,i)=>`
+    <div class="bar-wrap">
+      <div class="bar" style="height:${Math.round((v/max)*130)}px" title="${v} orders"></div>
+      <div class="bar-lbl">${days[i]}</div>
+    </div>`).join('');
+}
+
+// Live panel order counter
+function tickCounter(){
+  let n=2413847;
+  setInterval(()=>{
+    n+=Math.floor(Math.random()*3)+1;
+    document.getElementById('panel-total').textContent=n.toLocaleString();
+  },2000);
+}
+
+function showToast(msg,type){
+  const c=document.getElementById('toasts'),t=document.createElement('div');
+  t.className=`toast ${type}`;t.textContent=msg;c.appendChild(t);
+  setTimeout(()=>t.remove(),3200);
+}
+
+renderRecent();renderChart();tickCounter();
+</script>
+<style>
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.4)}}
+</style>
+</body>
+</html>
